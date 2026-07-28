@@ -1,0 +1,284 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand palette */
+  --color-negro: var(--negro);
+  --color-amarillo: var(--amarillo);
+  --color-amarillo-suave: var(--amarillo-suave);
+  --color-rojo: var(--rojo);
+  --color-azul-footer: var(--azul-footer);
+  --color-neon-rojo: var(--neon-rojo);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-verde: var(--neon-verde);
+  --color-neon-naranja: var(--neon-naranja);
+  --color-neon-amarillo: var(--neon-amarillo);
+
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Brand */
+  --negro: #000000;
+  --amarillo: #FFD400;
+  --amarillo-suave: #FACC15;
+  --rojo: #E11414;
+  --azul-footer: #A9D8EA;
+
+  --neon-rojo: #ff2e2e;
+  --neon-cyan: #19e0ff;
+  --neon-magenta: #ff2bd6;
+  --neon-verde: #39ff6a;
+  --neon-naranja: #ff8a1e;
+  --neon-amarillo: #ffe83d;
+
+  /* shadcn defaults mapped to brand */
+  --background: var(--negro);
+  --foreground: #ffffff;
+  --card: #141414;
+  --card-foreground: #ffffff;
+  --popover: #141414;
+  --popover-foreground: #ffffff;
+  --primary: var(--amarillo);
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #a0a0a0;
+  --accent: var(--rojo);
+  --accent-foreground: #ffffff;
+  --destructive: #e11414;
+  --destructive-foreground: #ffffff;
+  --border: #262626;
+  --input: #262626;
+  --ring: var(--amarillo);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-negro);
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+}
+
+
+@utility neon-text-rojo {
+  color: #fff;
+  text-shadow:
+    0 0 4px var(--neon-rojo),
+    0 0 10px var(--neon-rojo),
+    0 0 20px var(--neon-rojo),
+    0 0 40px var(--neon-rojo);
+}
+@utility neon-text-cyan {
+  color: #fff;
+  text-shadow:
+    0 0 4px var(--neon-cyan),
+    0 0 10px var(--neon-cyan),
+    0 0 20px var(--neon-cyan);
+}
+@utility neon-text-magenta {
+  color: #fff;
+  text-shadow:
+    0 0 4px var(--neon-magenta),
+    0 0 10px var(--neon-magenta),
+    0 0 20px var(--neon-magenta);
+}
+@utility neon-text-amarillo {
+  color: #fffbe0;
+  text-shadow:
+    0 0 4px var(--neon-amarillo),
+    0 0 10px var(--neon-amarillo),
+    0 0 22px var(--neon-amarillo);
+}
+@utility neon-text-verde {
+  color: #fff;
+  text-shadow:
+    0 0 4px var(--neon-verde),
+    0 0 10px var(--neon-verde),
+    0 0 20px var(--neon-verde);
+}
+
+@utility neon-border-cyan {
+  border: 2px solid var(--neon-cyan);
+  box-shadow:
+    0 0 6px var(--neon-cyan),
+    0 0 16px var(--neon-cyan),
+    inset 0 0 8px color-mix(in oklab, var(--neon-cyan) 40%, transparent);
+}
+@utility neon-border-magenta {
+  border: 2px solid var(--neon-magenta);
+  box-shadow:
+    0 0 6px var(--neon-magenta),
+    0 0 16px var(--neon-magenta),
+    inset 0 0 8px color-mix(in oklab, var(--neon-magenta) 40%, transparent);
+}
+@utility neon-border-amarillo {
+  border: 2px solid var(--neon-amarillo);
+  box-shadow:
+    0 0 6px var(--neon-amarillo),
+    0 0 16px var(--neon-amarillo),
+    inset 0 0 8px color-mix(in oklab, var(--neon-amarillo) 35%, transparent);
+}
+@utility neon-border-verde {
+  border: 2px solid var(--neon-verde);
+  box-shadow:
+    0 0 6px var(--neon-verde),
+    0 0 16px var(--neon-verde),
+    inset 0 0 8px color-mix(in oklab, var(--neon-verde) 35%, transparent);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* ===== ANIMACIONES S-π-C — agregado, no modificar lo de arriba ===== */
+@keyframes spic-flicker {
+  0%,100%{opacity:1} 8%{opacity:.82} 9%{opacity:1} 21%{opacity:.66} 23%{opacity:1}
+  55%{opacity:1} 56%{opacity:.86} 57%{opacity:1} 70%{opacity:.95} 72%{opacity:1}
+}
+@utility animate-flicker { animation: spic-flicker 4.5s linear infinite; will-change: opacity; }
+
+@keyframes spic-float { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-12px) rotate(-1.5deg)} }
+@utility animate-float { animation: spic-float 5s ease-in-out infinite; will-change: transform; }
+
+@keyframes spic-glow-pulse { 0%,100%{opacity:.82} 50%{opacity:1} }
+@utility animate-glow-pulse { animation: spic-glow-pulse 2.2s ease-in-out infinite; }
+
+@keyframes spic-dash { to { stroke-dashoffset: -28; } }
+@utility animate-dash { animation: spic-dash 1.1s linear infinite; }
+
+@keyframes spic-cta-pulse {
+  0%,100%{ box-shadow: 0 0 16px rgba(244,197,24,.55); }
+  50%{ box-shadow: 0 0 30px rgba(244,197,24,.95); }
+}
+@utility animate-cta-pulse { animation: spic-cta-pulse 1.8s ease-in-out infinite; }
+
+@keyframes spic-shake {
+  0%,100%{transform:translate(0,0)} 20%{transform:translate(-1px,1px)}
+  40%{transform:translate(1px,-1px)} 60%{transform:translate(-1px,-1px)} 80%{transform:translate(1px,1px)}
+}
+@utility animate-shake { animation: spic-shake .4s linear; }
+
+@keyframes spic-chili-pop {
+  0%{transform:scale(0) rotate(-20deg);opacity:0}
+  70%{transform:scale(1.15) rotate(4deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+@utility animate-chili-pop { animation: spic-chili-pop .4s cubic-bezier(.34,1.56,.64,1) both; }
+
+@keyframes spic-stamp { 0%{transform:scale(1.25);opacity:0} 60%{transform:scale(.97);opacity:1} 100%{transform:scale(1);opacity:1} }
+@utility animate-stamp { animation: spic-stamp .5s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes spic-heat { 0%{transform:scale(.6);opacity:0} 30%{opacity:.5} 100%{transform:scale(1.6);opacity:0} }
+@utility animate-heat { animation: spic-heat 1.1s ease-out both; }
+
+@keyframes spic-power-on {
+  0%{opacity:0} 10%{opacity:.4} 12%{opacity:.05} 20%{opacity:.7} 22%{opacity:.1}
+  35%{opacity:1} 37%{opacity:.5} 40%{opacity:1} 100%{opacity:1}
+}
+@utility animate-power-on { animation: spic-power-on 1.3s linear both; }
+
+@keyframes spic-fade-in { from{opacity:0} to{opacity:1} }
+@utility animate-fade-in { animation: spic-fade-in .6s ease both; }
+
+@utility animate-marquee-reverse { animation: marquee 28s linear infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flicker,.animate-float,.animate-glow-pulse,.animate-dash,.animate-cta-pulse,
+  .animate-shake,.animate-chili-pop,.animate-stamp,.animate-heat,.animate-power-on,
+  .animate-fade-in,.animate-marquee,.animate-marquee-reverse,
+  .animate-hero-glow,.animate-hero-breathe,.animate-hero-sweep,.animate-yell,.animate-bg-drift { animation: none !important; }
+  .animate-gummy-fall { display: none !important; }
+}
+
+/* ===== HERO BACKDROP (splash code-native) ===== */
+@keyframes spic-hero-glow {
+  0%,100%{opacity:.72; transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:1; transform:translate(-50%,-50%) scale(1.08)}
+}
+@utility animate-hero-glow { animation: spic-hero-glow 6s ease-in-out infinite; }
+
+@keyframes spic-hero-breathe {
+  0%,100%{transform:scale(1) rotate(0deg)}
+  50%{transform:scale(1.035) rotate(.6deg)}
+}
+@utility animate-hero-breathe { animation: spic-hero-breathe 9s ease-in-out infinite; will-change: transform; }
+
+@keyframes spic-hero-sweep {
+  0%{background-position:135% 135%}
+  55%{background-position:-35% -35%}
+  100%{background-position:-35% -35%}
+}
+@utility animate-hero-sweep { animation: spic-hero-sweep 7s ease-in-out infinite; }
+
+/* ===== Gomitas cayendo + grito + fondo bestsellers ===== */
+@keyframes spic-gummy-fall {
+  0% { transform: translate(0, -20px) scale(.9); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--drift, 0px), 360px) scale(1); opacity: 0; }
+}
+@utility animate-gummy-fall { animation: spic-gummy-fall 3s linear infinite; }
+
+@keyframes spic-yell {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.025) rotate(.4deg); }
+}
+@utility animate-yell { animation: spic-yell 1.5s ease-in-out infinite; }
+
+@keyframes spic-bg-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-360px, -480px, 0); }
+}
+@utility animate-bg-drift {
+  animation: spic-bg-drift 24s linear infinite;
+  will-change: transform;
+}
